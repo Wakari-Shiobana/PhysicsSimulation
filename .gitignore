@@ -1,0 +1,27 @@
+# Xmake cache
+.xmake/
+build/
+bin/
+obj/
+
+# IDE
+.vscode/
+.idea/
+.vs/
+
+# Dear ImGui
+imgui.ini
+
+# Compilation Database
+compile_commands.json
+c_cpp_properties.json
+
+# Logs
+*.log
+
+# Music
+assets/music/
+
+# MacOS Cache
+.DS_Store
+Thumbs.db
