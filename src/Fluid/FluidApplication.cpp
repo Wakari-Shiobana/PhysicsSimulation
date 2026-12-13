@@ -6,11 +6,24 @@
 
 #include <string>
 #include <algorithm>
+#include <filesystem>
+#include <exception>
 
 FluidApplication::FluidApplication(): Application(static_cast<std::string>(FluidConfig::UI::WindowTitle)) {}
 
 void FluidApplication::ResetParticles(int columns, int rows, int spacing){
-    m_audioPlayer.Play(static_cast<std::string>(FluidConfig::Audio::MusicPath), FluidConfig::Audio::MusicStartTime, true);
+    // Music is optional: skip it when the asset is absent so the demo still runs.
+    const std::string musicPath(FluidConfig::Audio::MusicPath);
+    if(std::filesystem::exists(musicPath)){
+        try{
+            m_audioPlayer.Play(musicPath, FluidConfig::Audio::MusicStartTime, true);
+        }
+        catch(const std::exception&){
+        }
+    }
+    else{
+        m_audioPlayer.Stop();
+    }
 
     m_particles.clear();
     m_particles.reserve(columns * rows);
@@ -126,13 +139,18 @@ void FluidApplication::OnUI(){
     ImGui::Separator();
 
     ImGui::Text("Music control");
-    if(!m_audioPlayer.IsMuted()){
-        if(ImGui::Button("Mute"))
-            m_audioPlayer.Mute();
+    if(m_audioPlayer.IsPlaying()){
+        if(!m_audioPlayer.IsMuted()){
+            if(ImGui::Button("Mute"))
+                m_audioPlayer.Mute();
+        }
+        else{
+            if(ImGui::Button("UnMute"))
+                m_audioPlayer.UnMute();
+        }
     }
     else{
-        if(ImGui::Button("UnMute"))
-            m_audioPlayer.UnMute();
+        ImGui::Text("No music playing");
     }
 
     ImGui::Separator();

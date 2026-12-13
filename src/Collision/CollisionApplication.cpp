@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <iostream>
+#include <exception>
 
 CollisionApplication::CollisionApplication(): Application(static_cast<std::string>(CollisionConfig::UI::WindowTitle)) {}
 
@@ -21,7 +22,18 @@ bool IsOverlapping(const Ball& a, const Ball& b){
 }
 
 void CollisionApplication::ResetBalls(int count){
-    m_audioPlayer.Play(static_cast<std::string>(CollisionConfig::Audio::MusicPath), CollisionConfig::Audio::MusicStartTime, true);
+    // Music is optional: skip it when the asset is absent so the demo still runs.
+    const std::string musicPath(CollisionConfig::Audio::MusicPath);
+    if(std::filesystem::exists(musicPath)){
+        try{
+            m_audioPlayer.Play(musicPath, CollisionConfig::Audio::MusicStartTime, true);
+        }
+        catch(const std::exception&){
+        }
+    }
+    else{
+        m_audioPlayer.Stop();
+    }
 
     m_balls.clear();
     m_balls.reserve(count);
@@ -126,13 +138,18 @@ void CollisionApplication::OnUI(){
     ImGui::Separator();
 
     ImGui::Text("Music control");
-    if(!m_audioPlayer.IsMuted()){
-        if(ImGui::Button("Mute"))
-            m_audioPlayer.Mute();
+    if(m_audioPlayer.IsPlaying()){
+        if(!m_audioPlayer.IsMuted()){
+            if(ImGui::Button("Mute"))
+                m_audioPlayer.Mute();
+        }
+        else{
+            if(ImGui::Button("UnMute"))
+                m_audioPlayer.UnMute();
+        }
     }
     else{
-        if(ImGui::Button("UnMute"))
-            m_audioPlayer.UnMute();
+        ImGui::Text("No music playing");
     }
 
     ImGui::Separator();

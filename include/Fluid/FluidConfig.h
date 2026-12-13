@@ -73,7 +73,7 @@ namespace FluidConfig{
 
     // Background music
     namespace Audio{
-        inline constexpr std::string_view MusicPath = "assets/music/good_men_song.mp3";
+        inline constexpr std::string_view MusicPath = "assets/music/fluid.mp3";
         inline constexpr float MusicStartTime = 7.8f;
     }
 }

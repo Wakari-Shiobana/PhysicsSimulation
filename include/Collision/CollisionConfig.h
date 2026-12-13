@@ -39,7 +39,7 @@ namespace CollisionConfig{
 
     // Background music
     namespace Audio{
-        inline constexpr std::string_view MusicPath = "assets/music/half_life_gone.mp3";
+        inline constexpr std::string_view MusicPath = "assets/music/collision.mp3";
         inline constexpr float MusicStartTime = 9.6f;
     }
 }
